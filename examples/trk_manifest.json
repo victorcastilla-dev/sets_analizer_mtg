@@ -1,0 +1,22 @@
+{
+  "set_code": "trk",
+  "set_name": "Star Trek",
+  "verified_on": null,
+  "verification_sources": [],
+  "additional_groups": [
+    {
+      "group_name": "EJEMPLO: grupo de inserts hipotético",
+      "category": "special_insert",
+      "source_set_code": "c21",
+      "status": "pending_verification",
+      "verification_urls": [],
+      "products": ["Play Booster"],
+      "cards": [
+        "4cbc6901-6a4a-4d0a-83ea-7eefa3b35021",
+        "b53a112c-671c-4312-af56-53fdb735829b",
+        { "scryfall_id": "01b186af-8825-4257-80fd-9c1ecdb21414", "products": ["Collector Booster"] }
+      ]
+    }
+  ],
+  "sealed_products": []
+}

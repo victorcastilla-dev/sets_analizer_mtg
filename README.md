@@ -98,6 +98,12 @@ Se generan (CSV + JSON de cada uno; una fila por impresión y acabado):
 `scryfall_eur_reference` es el precio orientativo de Scryfall para ese acabado: **no** es una
 cotización Cardmarket y nunca se usa para el umbral.
 
+## Ejemplo de prueba
+
+En [`examples/`](examples/) hay un CSV de precios y un manifiesto de ejemplo (precios ficticios)
+que cubren todos los casos: umbral por acabado, cotizaciones repetidas, tierras, cartas
+adicionales e incidencias. Ver [examples/README.md](examples/README.md).
+
 ## CSV de precios
 
 Plantilla: `data/cardmarket_prices.example.csv`.
