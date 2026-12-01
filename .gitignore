@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Entornos virtuales y secretos
+.venv/
+venv/
+.env
+.env.*
+
+# Resultados generados
+output/
+
+# Datos de precios reales (Cardmarket): no se publican, solo la plantilla
+data/*.csv
+!data/*.example.csv
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json

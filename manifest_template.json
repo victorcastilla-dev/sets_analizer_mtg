@@ -1,0 +1,25 @@
+{
+  "set_code": "trk",
+  "set_name": "Star Trek",
+  "verified_on": null,
+  "verification_sources": [],
+  "additional_groups": [
+    {
+      "group_name": "Example: Special insert group",
+      "category": "special_insert",
+      "source_set_code": null,
+      "status": "pending_verification",
+      "verification_urls": [],
+      "products": ["Play Booster"],
+      "cards": [
+        {
+          "scryfall_id": "00000000-0000-0000-0000-000000000000",
+          "finishes": ["nonfoil", "foil"],
+          "products": ["Play Booster", "Collector Booster"],
+          "published_odds": null
+        }
+      ]
+    }
+  ],
+  "sealed_products": []
+}

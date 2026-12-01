@@ -1,0 +1,2 @@
+# Sin dependencias externas: solo biblioteca estándar de Python 3.10+.
+# pytest es opcional para ejecutar los tests.
