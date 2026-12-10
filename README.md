@@ -1,10 +1,34 @@
 # MTG Set Analyst
 
-Herramienta y prompt portable para analizar expansiones de Magic: The Gathering: catálogo
-completo, cartas de listas aparte que salen en los sobres, precios de Cardmarket, función de
-cada carta, indicadores de bracket de Commander y análisis de los mazos preconstruidos.
-Puede usarse directamente o desde agentes de IA con acceso a Internet (GPT, Claude, Gemini,
-agentes locales o implementaciones propias).
+Analiza expansiones de Magic: The Gathering: qué cartas valen dinero, qué cartas de listas
+aparte salen en los sobres, precios de Cardmarket, la función de cada carta, los indicadores de
+bracket de Commander y el valor y nivel de los mazos preconstruidos.
+
+Se puede usar de dos formas:
+
+- **Web visual**, para cualquier persona y sin conocimientos técnicos: se navega con imágenes,
+  filtros y explicaciones en lenguaje sencillo. Ver [Web visual](#web-visual).
+- **Línea de comandos**, para quien quiera los datos completos en CSV/JSON o integrarlo en un
+  agente de IA (GPT, Claude, Gemini, agentes locales…).
+
+![Portada de la web: una tarjeta por colección con la carta más cara y cuántas cartas valen la pena](docs/img/web-portada.png)
+
+## Índice
+
+- [Qué hace](#qué-hace)
+- [Limitaciones importantes](#limitaciones-importantes)
+- [Instalación](#instalación)
+- [Web visual](#web-visual)
+- [Línea de comandos](#línea-de-comandos)
+  - [Ficheros generados](#ficheros-generados)
+  - [Sets futuros: listas aparte](#sets-futuros-listas-aparte)
+  - [Funciones de las cartas e indicadores de bracket](#funciones-de-las-cartas-e-indicadores-de-bracket)
+  - [Analizador de precons de Commander](#analizador-de-precons-de-commander)
+  - [Unir varios sets en un CSV](#unir-varios-sets-en-un-csv)
+- [CSV de precios propio (opcional)](#csv-de-precios-propio-opcional)
+- [Manifiesto de cartas adicionales](#manifiesto-de-cartas-adicionales)
+- [Uso con cualquier agente de IA](#uso-con-cualquier-agente-de-ia)
+- [Estructura del proyecto](#estructura-del-proyecto)
 
 ## Qué hace
 
@@ -29,8 +53,9 @@ agentes locales o implementaciones propias).
   stax aprox.…) y los **indicadores de bracket** de Wizards.
 - Analiza los **precons de Commander** del set: cartas ordenadas por precio, valor del mazo,
   combos de dos cartas y bracket estimado.
-- Exporta CSV/JSON con columnas en orden estable, un CSV plano para el panel visual y un
+- Exporta CSV/JSON con columnas en orden estable, un CSV plano con todo el set y un
   `report.json` con cobertura de precios e incidencias.
+- Genera una **web visual** estática con todo lo anterior para los últimos sets publicados.
 - Incluye un prompt maestro ([`AGENT_PROMPT.md`](AGENT_PROMPT.md)) con las reglas metodológicas
   para agentes de IA.
 
@@ -70,7 +95,60 @@ pip install pytest
 python -m pytest
 ```
 
-## Uso
+## Web visual
+
+Una web en español, sin tecnicismos, para quien solo quiere saber qué cartas valen dinero.
+
+Muestra cada colección con las imágenes de las cartas y tiene estas secciones:
+
+- **Resumen**: cuántas cartas valen la pena, las más caras y dónde está el valor.
+- **Todas las cartas**: galería o lista, con buscador y filtros (rareza, foil, estilo,
+  procedencia, función, Game Changers). Al pulsar una carta se ven sus detalles y los
+  enlaces a Cardmarket y Scryfall.
+- **Cartas extra en sobres**: las listas aparte, si Wizards las ha confirmado y con qué
+  frecuencia salen.
+- **Mazos de Commander**: el valor de cada precon, su nivel de potencia explicado y sus
+  cartas de más cara a más barata.
+- **¿Cómo se lee?**: un glosario.
+
+| Resumen de una colección | Todas las cartas, con filtros |
+|---|---|
+| ![Resumen de Star Trek: cifras, las cartas más caras y dónde está el valor](docs/img/web-coleccion.jpg) | ![Galería de cartas de Star Trek con buscador y filtros](docs/img/web-cartas.jpg) |
+
+| Mazo de Commander |
+|---|
+| ![Detalle de un mazo de Commander: valor, nivel de potencia explicado y cartas de más cara a más barata](docs/img/web-mazo.jpg) |
+
+Quien la genera necesita el proyecto instalado (ver [Instalación](#instalación)); quien solo
+la visita, únicamente un navegador. Se genera con:
+
+```bash
+python -m mtg_analyst.web                  # últimos 12 sets publicados (los nuevos entran solos)
+python -m mtg_analyst.web --sets trk,mkm   # sets concretos
+python -m mtg_analyst.web --skip-analysis  # rehacer solo la web con los análisis ya hechos
+python -m mtg_analyst.web --count 6        # solo los 6 últimos sets
+python -m mtg_analyst.web --open           # abrirla al terminar
+```
+
+El resultado es la carpeta `site/`, que no necesita servidor:
+
+- En local, basta con hacer doble clic en `site/index.html`.
+- Para publicarla, se sube tal cual a cualquier alojamiento estático.
+- Las imágenes de las cartas se cargan desde Scryfall, así que para verlas hace falta Internet.
+- Cada ejecución borra y vuelve a crear la carpeta de salida (`site/` o la indicada con `--out`).
+
+Analizar los 12 sets lleva bastante tiempo, porque hace muchas consultas a Scryfall, MTGJSON y
+Commander Spellbook. Los análisis intermedios se guardan en `.cache/web/`.
+
+**Publicarla.** La publicación automática no está activa. La guía paso a paso está en [deploy/README.md](deploy/README.md).
+Explica dos opciones:
+
+- **GitHub Pages con actualización diaria:** usa la plantilla [`deploy/github-pages.yml`](deploy/github-pages.yml).
+- **Publicación manual:** por ejemplo, con Netlify Drop.
+
+También incluye los costes, los límites y qué revisar antes de hacerla pública.
+
+## Línea de comandos
 
 Uso habitual (precios de Cardmarket y detección de listas aparte):
 
@@ -103,7 +181,7 @@ CSV + JSON de cada grupo, con una fila por impresión y acabado:
 | `main_set_unpriced` | No tierras sin precio |
 | `lands` | Todas las tierras del set, sin umbral |
 | `additional*` | Lo mismo para las listas aparte (`additional`, `_below_threshold`, `_unpriced`, `_lands`), con columnas de grupo, estado de verificación y probabilidades |
-| `dashboard.csv` | Todo lo anterior en un único CSV plano para el panel visual |
+| `dashboard.csv` | Todo lo anterior en un único CSV plano (una fila por versión, con su origen y grupo) |
 | `report.json` | Metadatos del set, recuentos (también por lista aparte), cobertura de precios, manifiesto e incidencias |
 
 Columnas de precio:
@@ -200,9 +278,10 @@ umbral de 3 cartas de turno extra es una aproximación propia; Wizards no da una
 Si un mazo tiene cartas sin precio (frecuente en las Collector's Edition recién salidas), su
 valor total es parcial: `cartas_sin_precio` lo indica.
 
-### Panel visual
+### Unir varios sets en un CSV
 
-Para ver varios sets en el mismo panel, une sus `dashboard.csv` (y, si quieres, sus precons):
+Para tener varios sets en una sola hoja de cálculo, une sus `dashboard.csv` (y, si quieres, sus
+precons):
 
 ```bash
 python -m mtg_analyst.combine output/trk/dashboard.csv output/xyz/dashboard.csv -o output/panel.csv
@@ -212,57 +291,6 @@ python -m mtg_analyst.combine output/trk-precons/precon_cards.csv output/xyz-pre
 
 `combine` exige que los CSV tengan las mismas columnas y, si un set aparece en varios ficheros,
 se queda con el último.
-
-## Web visual (para cualquier persona)
-
-Una web en español, sin tecnicismos, para quien solo quiere saber qué cartas valen dinero.
-
-![Portada de la web: una tarjeta por colección con la carta más cara y cuántas cartas valen la pena](docs/img/web-portada.png)
-
-Muestra cada colección con las imágenes de las cartas y tiene estas secciones:
-
-- **Resumen**: cuántas cartas valen la pena, las más caras y dónde está el valor.
-- **Todas las cartas**: galería o lista, con buscador y filtros (rareza, foil, estilo,
-  procedencia, función, Game Changers). Al pulsar una carta se ven sus detalles y los
-  enlaces a Cardmarket y Scryfall.
-- **Cartas extra en sobres**: las listas aparte, si Wizards las ha confirmado y con qué
-  frecuencia salen.
-- **Mazos de Commander**: el valor de cada precon, su nivel de potencia explicado y sus
-  cartas de más cara a más barata.
-- **¿Cómo se lee?**: un glosario.
-
-| Resumen de una colección | Todas las cartas, con filtros |
-|---|---|
-| ![Resumen de Star Trek: cifras, las cartas más caras y dónde está el valor](docs/img/web-coleccion.jpg) | ![Galería de cartas de Star Trek con buscador y filtros](docs/img/web-cartas.jpg) |
-
-| Mazo de Commander |
-|---|
-| ![Detalle de un mazo de Commander: valor, nivel de potencia explicado y cartas de más cara a más barata](docs/img/web-mazo.jpg) |
-
-Se genera con:
-
-```bash
-python -m mtg_analyst.web                  # últimos 12 sets publicados (los nuevos entran solos)
-python -m mtg_analyst.web --sets trk,mkm   # sets concretos
-python -m mtg_analyst.web --skip-analysis  # rehacer solo la web con los análisis ya hechos
-python -m mtg_analyst.web --open           # abrirla al terminar
-```
-
-El resultado es la carpeta `site/`, que no necesita servidor:
-
-- En local, basta con hacer doble clic en `site/index.html`.
-- Para publicarla, se sube tal cual a cualquier alojamiento estático.
-
-Analizar los 12 sets lleva bastante tiempo, porque hace muchas consultas a Scryfall, MTGJSON y
-Commander Spellbook. Los análisis intermedios se guardan en `.cache/web/`.
-
-**Publicarla (no está activo).** La guía paso a paso está en [deploy/README.md](deploy/README.md).
-Explica dos opciones:
-
-- **GitHub Pages con actualización diaria:** usa la plantilla [`deploy/github-pages.yml`](deploy/github-pages.yml).
-- **Publicación manual:** por ejemplo, con Netlify Drop.
-
-También incluye los costes, los límites y qué revisar antes de hacerla pública.
 
 ## CSV de precios propio (opcional)
 
@@ -310,6 +338,26 @@ set principal no se duplican.
 
 El prompt es independiente de proveedor. La posibilidad de ejecutar código, crear PDFs o
 consultar conectores depende de las capacidades de cada agente/plataforma.
+
+## Estructura del proyecto
+
+| Ruta | Qué contiene |
+|---|---|
+| `mtg_analyst/cli.py` | Análisis de un set (comando principal) |
+| `mtg_analyst/scryfall.py` | Consultas a la API de Scryfall |
+| `mtg_analyst/cardmarket.py` | Descarga y cruce de la guía de precios oficial de Cardmarket |
+| `mtg_analyst/discover.py` | Detección automática de listas aparte |
+| `mtg_analyst/manifest.py` | Lectura y validación de manifiestos |
+| `mtg_analyst/tags.py` | Funciones de las cartas e indicadores de bracket |
+| `mtg_analyst/precons.py` | Analizador de precons de Commander |
+| `mtg_analyst/normalize.py`, `prices.py`, `export.py` | Normalización, CSV de precios propio y exportación |
+| `mtg_analyst/combine.py` | Unir CSV de varios sets |
+| `mtg_analyst/web.py`, `mtg_analyst/webapp/` | Generador de la web y su interfaz (HTML, CSS, JS) |
+| `manifests/` | Manifiestos verificados de listas aparte |
+| `deploy/` | Plantilla y guía para publicar la web |
+| `examples/`, `data/` | Ejemplo con precios ficticios y plantilla del CSV de precios |
+| `AGENT_PROMPT.md` | Prompt maestro para agentes de IA |
+| `tests/` | Tests (`python -m pytest`) |
 
 ## Licencia
 
