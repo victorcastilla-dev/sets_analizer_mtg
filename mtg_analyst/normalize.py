@@ -51,6 +51,7 @@ def normalize(card):
         "oracle_id": card.get("oracle_id") or (faces[0].get("oracle_id") if faces else None),
         "type_line": card.get("type_line"),
         "is_land": is_land(card),
+        "game_changer": bool(card.get("game_changer")),
         "mdfc_land_back": has_land_back_face(card),
         "rarity": card.get("rarity"),
         "language": card.get("lang"),
@@ -63,6 +64,7 @@ def normalize(card):
         "released_at": card.get("released_at"),
         "scryfall_prices": card.get("prices") or {},
         "scryfall_uri": card.get("scryfall_uri"),
+        "cardmarket_id": card.get("cardmarket_id"),
         "cardmarket_url": (card.get("purchase_uris") or {}).get("cardmarket"),
         "image_url": image,
     }
@@ -80,7 +82,8 @@ def treatment(print_row):
         tags.append("full art")
     for promo in print_row["promo_types"]:
         if promo in ("serialized", "surgefoil", "galaxyfoil", "textured",
-                     "halofoil", "confettifoil", "doublerainbow", "stepandcompleat"):
+                     "halofoil", "confettifoil", "doublerainbow", "stepandcompleat",
+                     "headliner"):
             tags.append(promo)
     return ", ".join(dict.fromkeys(tags)) or "normal"
 
@@ -92,6 +95,7 @@ def explode_finishes(print_row):
     for finish in finishes:
         row = {k: v for k, v in print_row.items() if k not in ("finishes", "scryfall_prices")}
         row["finish"] = finish
+        row["print_finishes"] = list(finishes)
         row["treatment"] = treatment(print_row)
         row["scryfall_eur_reference"] = print_row["scryfall_prices"].get(SCRYFALL_PRICE_KEY.get(finish, ""))
         rows.append(row)

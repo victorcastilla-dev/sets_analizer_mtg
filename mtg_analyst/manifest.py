@@ -10,7 +10,11 @@ def load_manifest(path):
     """Devuelve (manifiesto, [(grupo, entrada_de_carta)], [incidencias])."""
     if not path:
         return {}, [], []
-    manifest = json.loads(Path(path).read_text(encoding="utf-8"))
+    return parse_manifest(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def parse_manifest(manifest):
+    """Valida un manifiesto ya cargado. Misma salida que load_manifest."""
     entries, issues = [], []
     for index, group in enumerate(manifest.get("additional_groups", [])):
         name = group.get("group_name") or f"grupo #{index + 1}"
@@ -44,5 +48,6 @@ def annotate(row, group, entry):
         "appears_in_products": entry.get("products") or group.get("products") or [],
         "published_odds": entry.get("published_odds"),
         "verification_urls": group.get("verification_urls") or [],
+        "discovered_by": group.get("discovered_by"),
     })
     return row

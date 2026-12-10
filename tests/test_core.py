@@ -1,7 +1,7 @@
 """Tests sin red: clasificación, precios y desglose por acabado."""
 import pytest
 
-from mtg_analyst.normalize import exclusion_reason, explode_finishes, is_land, normalize
+from mtg_analyst.normalize import exclusion_reason, explode_finishes, is_land, normalize, treatment
 from mtg_analyst.prices import attach_prices, classify, load_cardmarket_prices, parse_price
 
 
@@ -39,6 +39,13 @@ def test_explode_finishes_keeps_scryfall_reference_per_finish():
     rows = explode_finishes(normalize(card("Creature")))
     assert [(r["finish"], r["scryfall_eur_reference"]) for r in rows] == [
         ("nonfoil", "0.10"), ("foil", "0.50")]
+
+
+def test_treatment_tags():
+    assert treatment(normalize(card("Creature"))) == "normal"
+    headliner = normalize(card("Legendary Creature", border_color="borderless",
+                               promo_types=["headliner", "boosterfun"]))
+    assert treatment(headliner) == "borderless, headliner"
 
 
 @pytest.mark.parametrize("raw,value", [("1,25", 1.25), ("1.234,56", 1234.56), ("0.3 €", 0.3)])
@@ -95,3 +102,155 @@ def test_invalid_uuid_reported(tmp_path):
     path = write_csv(tmp_path, ["not-a-uuid,1,foil,NM,1.00,Cardmarket,2026-11-20,"])
     price_map, issues = load_cardmarket_prices(path)
     assert not price_map and "UUID" in issues[0]
+
+
+def test_cardmarket_guide_quotes_per_finish():
+    from mtg_analyst.cardmarket import guide_quotes
+    guide = {"created_at": "2026-12-01T02:41:08+0100", "products": {
+        42: {"idProduct": 42, "trend": 0.25, "trend-foil": 1.5, "avg30": 0.4, "avg30-foil": None},
+    }}
+    rows = explode_finishes(normalize(card("Creature", cardmarket_id=42)))
+    rows += explode_finishes(normalize(card("Creature", id="22222222-2222-4222-8222-222222222222")))
+    quotes, issues = guide_quotes(rows, guide)
+    sid = "11111111-1111-4111-8111-111111111111"
+    assert quotes[(sid, "nonfoil")][0]["price_eur"] == 0.25
+    assert quotes[(sid, "foil")][0]["price_eur"] == 1.5
+    assert len(issues) == 2 and all("cardmarket_id" in msg for msg in issues)
+    avg30, _ = guide_quotes(rows, guide, "avg30")
+    assert (sid, "foil") not in avg30  # sin dato de mercado: no se inventa precio
+    etched = explode_finishes(normalize(card("Creature", finishes=("etched",), cardmarket_id=42)))
+    assert guide_quotes(etched, guide)[0][(sid, "etched")][0]["price_eur"] == 1.5
+
+
+def _fake_search(results):
+    calls = []
+
+    def search(query):
+        calls.append(query)
+        return results.get(query, [])
+    return search, calls
+
+
+def test_discover_extras_children_special_guests_and_list_limit():
+    from mtg_analyst.discover import LIST_MAX_CARDS, discover_extras
+    set_info = {"code": "abc", "name": "Test Set", "released_at": "2027-01-01"}
+    all_sets = [
+        {"code": "abs", "name": "Bonus Sheet", "parent_set_code": "abc", "set_type": "masterpiece"},
+        {"code": "tabc", "name": "Tokens", "parent_set_code": "abc", "set_type": "token"},
+        {"code": "clx", "name": "Clue-like", "parent_set_code": "abc", "set_type": "draft_innovation"},
+        {"code": "zzz", "name": "Otro", "parent_set_code": "xyz", "set_type": "masterpiece"},
+    ]
+    one = {"id": "11111111-1111-4111-8111-111111111111", "name": "A", "collector_number": "1"}
+    huge = [dict(one, collector_number=str(i)) for i in range(LIST_MAX_CARDS + 1)]
+    search, calls = _fake_search({
+        "e:abs": [one], "e:spg date=2027-01-01": [one], "e:plst date=2027-01-01": huge})
+    groups, notes = discover_extras(set_info, all_sets, search)
+    assert [(g["group_name"], g["source_set_code"], g["status"]) for g in groups] == [
+        ("Bonus Sheet", "abs", "pending_verification"),
+        ("Special Guests", "spg", "pending_verification")]
+    assert "e:tabc" not in calls and "e:clx" not in calls
+    assert len(notes) == 1 and "The List" in notes[0]
+
+
+def test_merge_discovered_keeps_manual_groups():
+    from mtg_analyst.discover import merge_discovered
+    manual = {"additional_groups": [{"group_name": "Bonus (verificado)", "source_set_code": "ABS", "status": "verified"}]}
+    discovered = [{"group_name": "Bonus Sheet", "source_set_code": "abs", "cards": []},
+                  {"group_name": "Special Guests", "source_set_code": "spg", "cards": []}]
+    merged, added = merge_discovered(manual, discovered, {"code": "abc", "name": "Test"})
+    assert added == ["Special Guests"]
+    assert [g["group_name"] for g in merged["additional_groups"]] == ["Bonus (verificado)", "Special Guests"]
+    assert manual["additional_groups"][0]["status"] == "verified"
+
+
+def test_dashboard_rows_label_origin_and_group():
+    from mtg_analyst.export import MAIN_ORIGIN, dashboard_rows
+    from mtg_analyst.manifest import annotate
+    main = explode_finishes(normalize(card("Creature")))
+    extra = [annotate(r, {"group_name": "Special Guests", "status": "pending_verification",
+                          "verification_urls": []}, {"published_odds": {"play": "1/64"}})
+             for r in explode_finishes(normalize(card("Creature", id="22222222-2222-4222-8222-222222222222")))]
+    rows = dashboard_rows({"code": "tst", "name": "Test"},
+                          {"included": main, "below_threshold": [], "unpriced": [], "lands": []},
+                          {"included": [], "below_threshold": extra, "unpriced": [], "lands": []})
+    assert {(r["origen"], r["grupo"]) for r in rows} == {(MAIN_ORIGIN, "Incluida"), ("Special Guests", "Bajo umbral")}
+    assert rows[-1]["probabilidades"] == "play: 1/64" and rows[-1]["verificacion"] == "pending_verification"
+    assert len({r["clave"] for r in rows}) == len(rows)
+
+
+def test_scope_query_uses_date_for_shared_lists():
+    from mtg_analyst.tags import scope_query
+    rows = [{"set_code": "MKM", "released_at": "2024-02-09"}, {"set_code": "PLST", "released_at": "2024-02-09"},
+            {"set_code": "MKM", "released_at": "2024-02-09"}]
+    assert scope_query(rows) == "((e:mkm date=2024-02-09) or (e:plst date=2024-02-09))"
+
+
+def test_functions_and_bracket_indicators():
+    from mtg_analyst.tags import annotate_functions, fetch_functions
+    oid_a, oid_b = "aaaaaaaa-0000-4000-8000-000000000000", "bbbbbbbb-0000-4000-8000-000000000000"
+    rows = [normalize(card("Creature", oracle_id=oid_a, game_changer=True, released_at="2027-01-01")),
+            normalize(card("Sorcery", id="22222222-2222-4222-8222-222222222222", oracle_id=oid_b, released_at="2027-01-01"))]
+    found = {"otag:tutor": [{"oracle_id": oid_a}], "otag:ramp": [{"oracle_id": oid_a}],
+             "otag:mass-land-denial": [{"oracle_id": oid_b}]}
+    functions, issues = fetch_functions(rows, lambda q: found.get(q.split(" ")[0], []))
+    annotate_functions(rows, functions)
+    assert issues == []
+    assert rows[0]["funciones"] == "ramp, tutor"
+    assert rows[0]["bracket_indicadores"] == "Game Changer"  # tutor ya no es criterio de bracket
+    assert rows[1]["funciones"] == "destrucción masiva de tierras, stax (aprox.)"
+    assert rows[1]["bracket_indicadores"] == "Destrucción masiva de tierras"
+
+
+def test_failed_tag_query_is_reported_not_fatal():
+    from mtg_analyst.tags import TAGS, fetch_functions
+
+    def boom(query):
+        raise RuntimeError("sin red")
+    functions, issues = fetch_functions([{"set_code": "TST", "released_at": "2027-01-01"}], boom)
+    assert functions == {} and len(issues) == len(TAGS)
+
+
+def test_guide_zero_is_missing_and_fallbacks_are_labelled():
+    from mtg_analyst.cardmarket import guide_quotes
+    guide = {"created_at": "2026-12-10", "products": {
+        7: {"idProduct": 7, "trend": 7.56, "trend-foil": 0, "avg30-foil": None, "avg7-foil": None, "low-foil": 11.8}}}
+    rows = explode_finishes(normalize(card("Land", cardmarket_id=7)))
+    sid = "11111111-1111-4111-8111-111111111111"
+    plain, _ = guide_quotes(rows, guide)
+    assert (sid, "foil") not in plain  # trend-foil = 0 no es "vale 0 €"
+    fallback, _ = guide_quotes(rows, guide, "trend", ("avg30", "avg7", "low"))
+    assert fallback[(sid, "foil")][0]["price_eur"] == 11.8
+    assert fallback[(sid, "foil")][0]["source"].endswith("(low-foil)")
+    assert fallback[(sid, "nonfoil")][0]["source"].endswith("(trend)")
+
+
+def _deck_row(name, indicators):
+    return {"carta": name, "bracket_indicadores": indicators}
+
+
+@pytest.mark.parametrize("rows,combos,expected", [
+    ([_deck_row("A", "")], [], 2),
+    ([_deck_row("A", "Game Changer")], [], 3),
+    ([_deck_row(n, "Game Changer") for n in "ABCD"], [], 4),
+    ([_deck_row("A", "")], [{"cartas": ["X", "Y"]}], 3),
+    ([_deck_row("A", "Destrucción masiva de tierras")], [], 4),
+    ([_deck_row("A", "Turno extra")], [], 2),
+    ([_deck_row(n, "Turno extra") for n in "ABC"], [], 4),
+])
+def test_estimate_bracket(rows, combos, expected):
+    from mtg_analyst.precons import estimate_bracket
+    assert estimate_bracket(rows, combos)["bracket_estimado"] == expected
+
+
+def test_estimate_bracket_flags_unchecked_combos():
+    from mtg_analyst.precons import estimate_bracket
+    result = estimate_bracket([_deck_row("A", "")], None)
+    assert result["bracket_estimado"] == 2 and any("no comprobados" in m for m in result["motivos"])
+
+
+def test_commander_set_codes():
+    from mtg_analyst.precons import commander_set_codes
+    sets = [{"code": "trk", "set_type": "expansion"}, {"code": "trc", "set_type": "commander", "parent_set_code": "trk"},
+            {"code": "sds", "set_type": "masterpiece", "parent_set_code": "trk"}]
+    assert commander_set_codes("trk", sets) == ["trc"]
+    assert commander_set_codes("trc", sets) == ["trc"]

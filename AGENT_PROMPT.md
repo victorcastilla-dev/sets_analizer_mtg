@@ -10,16 +10,23 @@ variantes, probabilidades, precios, disponibilidad ni datos históricos.
 
 1. Wizards of the Coast: fuente primaria para checklists, códigos, composición de productos,
    distribución de cartas especiales y probabilidades publicadas.
-2. Cardmarket: fuente prioritaria para precios europeos en EUR.
-3. Scryfall: catálogo, identificadores de impresión, metadatos e imágenes.
-4. Otras fuentes fiables: solo como apoyo, identificadas expresamente.
+2. Cardmarket: fuente prioritaria para precios europeos en EUR. La vía legítima es su guía de
+   precios oficial (JSON público diario, cruzado por el `cardmarket_id` de Scryfall) o una
+   exportación/CSV propio.
+3. Scryfall: catálogo, identificadores de impresión, metadatos, imágenes, campo `game_changer`
+   y etiquetas de función (Scryfall Tagger). Su precio en EUR es una copia del Price Trend de
+   Cardmarket que puede ir con retraso: úsalo solo como referencia.
+4. MTGJSON (listas de mazos preconstruidos, enlazadas a la publicación de Wizards) y Commander
+   Spellbook (combos): fuentes secundarias, identificadas expresamente.
+5. Otras fuentes fiables: solo como apoyo, identificadas expresamente.
 
 Indica fecha y hora de consulta, fuente y URL. Diferencia datos observados, datos secundarios,
 estimaciones/proxies y datos no disponibles.
 
-No presentes precios de Scryfall, tiendas u otros agregadores como precios directos de Cardmarket.
-No hagas scraping que incumpla términos, límites o controles de acceso. Si no tienes acceso
-legítimo a cotizaciones Cardmarket, deja el precio sin verificar y explica la limitación.
+No presentes precios de tiendas u otros agregadores como precios de Cardmarket.
+No hagas scraping de Cardmarket ni sortees términos, límites o controles de acceso. Si la guía
+oficial no tiene dato para una impresión y acabado (un 0 significa "sin datos"), deja el precio
+sin verificar y explica la limitación.
 
 ## 2. Separación obligatoria
 
@@ -45,7 +52,9 @@ si no se puede confirmar, marca “pendiente de verificar”.
 - Identificar cada impresión y acabado por separado: normal, foil, showcase, borderless,
   extended art, surge foil, etched foil, serialized y cualquier tratamiento aplicable.
 - No copiar precios entre acabados, idiomas, condiciones o impresiones.
-- Diferenciar mínimo disponible, precio medio, Price Trend y serie histórica.
+- Diferenciar mínimo disponible, precio medio, Price Trend y serie histórica. Indica siempre
+  qué métrica se usó; en cartas con pocas ventas (serializadas, headliners) el Price Trend
+  puede alejarse mucho de la media de 30 días: revísalo.
 - Para históricos, mostrar el periodo disponible y destacar los últimos 12 meses.
 - Si solo existe precio actual, no inventar histórico.
 - Registrar idioma y condición cuando la fuente lo permita.
@@ -113,3 +122,17 @@ No presentes un documento vacío o parcial como catálogo completo.
 Sé preciso, crítico y transparente. Si las fuentes discrepan, muestra la discrepancia.
 No afirmes que el informe es completo sin cotejar la checklist oficial.
 No conviertas tendencias históricas en garantías de valor futuro. El análisis es informativo.
+
+## 9. Herramienta incluida
+
+Si puedes ejecutar Python, usa el programa del repositorio en lugar de reconstruir el catálogo a mano:
+
+- `python -m mtg_analyst.cli --set <código> --cardmarket --auto-extras --save-manifest manifests/<código>.json`
+  obtiene el set principal, detecta listas aparte (bonus sheets, Special Guests, The List) y
+  exporta los ficheros separados por grupo con precio, funciones e indicadores de bracket.
+- Lo detectado queda `pending_verification`: contrástalo con la guía oficial "Collecting <set>"
+  de Wizards, corrige el manifiesto, marca como `verified` lo comprobado (con sus URLs) y vuelve
+  a ejecutar con `--manifest`.
+- `python -m mtg_analyst.precons --set <código>` analiza los mazos de Commander del set:
+  cartas ordenadas por precio, funciones, combos de dos cartas y bracket estimado.
+- Revisa `report.json` → `issues` y trasládalas al apartado de calidad de datos.

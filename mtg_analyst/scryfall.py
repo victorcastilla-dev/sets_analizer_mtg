@@ -64,15 +64,22 @@ def get_set(set_code):
     return body
 
 
-def get_set_cards(set_code):
-    """Todas las impresiones del set, incluidas variaciones y extras.
+def get_all_sets():
+    """Lista de todos los sets de Scryfall (para localizar sets hijos de una expansión)."""
+    body = _request(f"{BASE}/sets")
+    if body.get("object") == "error":
+        raise ScryfallError(body.get("details", "No se pudo obtener la lista de sets"))
+    return body.get("data", [])
+
+
+def search_cards(query):
+    """Todas las impresiones que cumplen una búsqueda, incluidas variaciones y extras.
 
     Por defecto /cards/search omite variaciones y extras; aquí se piden
-    expresamente para no perder impresiones. El filtrado (tokens, digitales…)
-    se hace después y queda reflejado en el informe.
+    expresamente para no perder impresiones. Devuelve [] si no hay resultados.
     """
     params = {
-        "q": f"e:{set_code}",
+        "q": query,
         "order": "set",
         "unique": "prints",
         "include_extras": "true",
@@ -89,6 +96,11 @@ def get_set_cards(set_code):
         cards.extend(body.get("data", []))
         url = body.get("next_page") if body.get("has_more") else None
     return cards
+
+
+def get_set_cards(set_code):
+    """Todas las impresiones del set. El filtrado (tokens, digitales…) se hace después."""
+    return search_cards(f"e:{set_code}")
 
 
 def get_cards_by_ids(scryfall_ids):

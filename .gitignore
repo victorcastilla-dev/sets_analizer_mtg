@@ -29,3 +29,10 @@ Thumbs.db
 
 # Ajustes locales de Claude Code
 .claude/settings.local.json
+
+# Notas locales de sesión
+RESUMEN_SESION.md
+.cache/
+
+# Manifiestos generados con --auto-extras sin revisar
+manifests/*.auto.json

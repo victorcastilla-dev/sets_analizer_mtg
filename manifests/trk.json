@@ -1,0 +1,417 @@
+{
+  "set_code": "trk",
+  "set_name": "Star Trek",
+  "verified_on": "2026-12-02",
+  "verification_sources": [
+    "https://magic.wizards.com/en/news/feature/collecting-star-trek"
+  ],
+  "additional_groups": [
+    {
+      "group_name": "Stardates",
+      "category": "bonus_sheet",
+      "source_set_code": "sds",
+      "status": "verified",
+      "verification_urls": [
+        "https://magic.wizards.com/en/news/feature/collecting-star-trek",
+        "https://magic.wizards.com/en/news/feature/star-trek-release-notes"
+      ],
+      "products": [
+        "Play Booster",
+        "Collector Booster"
+      ],
+      "cards": [
+        {
+          "scryfall_id": "f57d8134-4ec9-40f2-8d7b-560f246215a5",
+          "name": "Mikaeus, the Lunarch",
+          "collector_number": "1",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "362e20d5-5e7f-4367-86d0-ac5fc556682d",
+          "name": "Flare of Fortitude",
+          "collector_number": "2",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "cac2da3a-b0a3-49c6-a988-4cd964e49bb5",
+          "name": "Kenrith, the Returned King",
+          "collector_number": "3",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "7002530b-41cf-4b2e-9ccd-4fd305364c6b",
+          "name": "Sisay, Weatherlight Captain",
+          "collector_number": "4",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "1ddcb7a0-d5ab-44e3-8579-657c2b6c0222",
+          "name": "Thada Adel, Acquisitor",
+          "collector_number": "5",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "9782a592-6c58-4c9b-af34-d1af28c97dac",
+          "name": "Empress Galina",
+          "collector_number": "6",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "158bbb41-a954-4bd2-8414-8bf1c275f7cf",
+          "name": "Arcum Dagsson",
+          "collector_number": "7",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "426bd73c-67d2-4f9a-8fd9-214ccacb1d7d",
+          "name": "Bruvac the Grandiloquent",
+          "collector_number": "8",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "5d041b08-0021-438a-80fd-ca54839ffe5e",
+          "name": "Decree of Pain",
+          "collector_number": "9",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "40a91407-3463-4a72-9a5d-497a877e7125",
+          "name": "Drivnod, Carnage Dominus",
+          "collector_number": "10",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "c68629ff-72b3-40a2-b578-cddb6ddb4ccf",
+          "name": "Sheoldred, the Apocalypse",
+          "collector_number": "11",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "cb853023-8e88-4af6-9257-ef465c7844c6",
+          "name": "Torbran, Thane of Red Fell",
+          "collector_number": "12",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "2c0b7e4c-5895-4fcf-809d-9be5fb69ecff",
+          "name": "Loot, Exuberant Explorer",
+          "collector_number": "13",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "1a4903bb-3df8-4852-a655-62d0757421c7",
+          "name": "Rishkar, Peema Renegade",
+          "collector_number": "14",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "9845bd74-326f-4506-87f9-ead7d2fa6cfa",
+          "name": "Bristly Bill, Spine Sower",
+          "collector_number": "15",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "d25109e0-f9dd-4cc4-b58f-9e05fb979052",
+          "name": "Sen Triplets",
+          "collector_number": "16",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "70a62c18-ccce-4c6a-8a72-9300c03b2c83",
+          "name": "Tatyova, Benthic Druid",
+          "collector_number": "17",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "2a22afed-3256-4f19-8f0a-d28461ea7263",
+          "name": "Hull Breach",
+          "collector_number": "18",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "8a4eed16-2ac2-4d99-b2bf-7182e184c3cb",
+          "name": "Isshin, Two Heavens as One",
+          "collector_number": "19",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "528f2bfb-c09f-4bb9-a92f-6fcf23525046",
+          "name": "Ertai Resurrected",
+          "collector_number": "20",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "c452702c-4780-4f1f-aa96-38342943043c",
+          "name": "Jhoira, Weatherlight Captain",
+          "collector_number": "21",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "ed9010d9-3ebc-4374-b7d0-56660fbc49a2",
+          "name": "Captain Sisay",
+          "collector_number": "22",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "8ffdcede-29bf-45c2-9f5a-dee72748c424",
+          "name": "Riku of Many Paths",
+          "collector_number": "23",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "e5fb20b1-2270-463a-b307-e337ceb1fd47",
+          "name": "Prosper, Tome-Bound",
+          "collector_number": "24",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "54820d80-f32e-4e2f-a0e2-4db781444217",
+          "name": "Stella Lee, Wild Card",
+          "collector_number": "25",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "642ac210-8933-40bc-b8e0-c7461fdbe05b",
+          "name": "Mogis, God of Slaughter",
+          "collector_number": "26",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "d291660e-cbbc-4b69-bbc8-2c905f70dd0b",
+          "name": "Minamo, School at Water's Edge",
+          "collector_number": "27",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "3e2c6447-e599-4b89-8a34-e46aa306a3f7",
+          "name": "Talon Gates of Madara",
+          "collector_number": "28",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "c1649447-4442-44ce-90f6-a328c123623b",
+          "name": "Phyrexian Tower",
+          "collector_number": "29",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        },
+        {
+          "scryfall_id": "df6930d1-2ce3-4257-a212-0e562a1b152c",
+          "name": "Shizo, Death's Storehouse",
+          "collector_number": "30",
+          "finishes": [
+            "nonfoil",
+            "foil"
+          ],
+          "published_odds": {
+            "play_booster": "Solo normal (non-foil): sustituye a una común en ~1 de cada 25 sobres",
+            "collector_booster": "Normal y foil tradicional (el foil es exclusivo de Collector Booster)"
+          }
+        }
+      ]
+    }
+  ],
+  "sealed_products": []
+}
