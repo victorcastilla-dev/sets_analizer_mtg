@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analizador de colecciones de Magic</title>
+<meta name="description" content="Qué cartas de cada colección de Magic: The Gathering valen dinero, qué cartas extra salen en los sobres y cuánto valen los mazos de Commander.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">◆</span>
+    <span>Analizador de colecciones de Magic</span>
+  </a>
+  <nav class="top-nav">
+    <a href="#/">Colecciones</a>
+    <a href="#/ayuda">¿Cómo se lee?</a>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1">
+  <p class="loading">Cargando…</p>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<footer class="foot">
+  <p id="foot-dates"></p>
+  <p>Precios: guía de precios oficial de <a href="https://www.cardmarket.com" rel="noopener">Cardmarket</a>.
+    Catálogo, imágenes y funciones: <a href="https://scryfall.com" rel="noopener">Scryfall</a>.
+    Mazos: <a href="https://mtgjson.com" rel="noopener">MTGJSON</a>.
+    Combos: <a href="https://commanderspellbook.com" rel="noopener">Commander Spellbook</a>.</p>
+  <p>Herramienta no oficial, sin relación con Wizards of the Coast, Scryfall ni Cardmarket.
+    Magic: The Gathering y las imágenes de las cartas son © Wizards of the Coast.
+    Los precios son orientativos y cambian a diario.</p>
+</footer>
+
+<script src="data/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

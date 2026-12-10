@@ -254,3 +254,57 @@ def test_commander_set_codes():
             {"code": "sds", "set_type": "masterpiece", "parent_set_code": "trk"}]
     assert commander_set_codes("trk", sets) == ["trc"]
     assert commander_set_codes("trc", sets) == ["trc"]
+
+
+# --- Web visual ---------------------------------------------------------------
+import json
+from datetime import date as _date
+
+from mtg_analyst import web
+
+
+def test_recent_sets_only_released_main_paper_sets():
+    sets = [
+        {"code": "new", "set_type": "expansion", "released_at": "2026-12-01", "card_count": 300},
+        {"code": "fut", "set_type": "expansion", "released_at": "2027-02-01", "card_count": 300},
+        {"code": "cmd", "set_type": "commander", "released_at": "2026-11-01", "card_count": 100},
+        {"code": "dig", "set_type": "expansion", "released_at": "2026-11-01", "card_count": 100, "digital": True},
+        {"code": "kid", "set_type": "expansion", "released_at": "2026-11-01", "card_count": 30, "parent_set_code": "new"},
+        {"code": "old", "set_type": "core", "released_at": "2026-01-01", "card_count": 280},
+        {"code": "emp", "set_type": "expansion", "released_at": "2026-10-01", "card_count": 0},
+    ]
+    got = [s["code"] for s in web.recent_sets(sets, count=5, today=_date(2026, 12, 10))]
+    assert got == ["new", "old"]
+
+
+def test_set_payload_and_site(tmp_path):
+    work = tmp_path / "work"
+    (work / "abc").mkdir(parents=True)
+    row = {"name": "Card", "set_code": "ABC", "collector_number": "1", "finish": "foil", "treatment": "borderless",
+           "rarity": "rare", "type_line": "Creature", "is_land": False, "game_changer": True,
+           "funciones": "ramp, robo", "bracket_indicadores": "Game Changer", "cardmarket_price_eur": 3.5,
+           "cardmarket_source": "Cardmarket price guide oficial (trend-foil)", "image_url": "https://x/img.jpg",
+           "cardmarket_url": "https://cm", "scryfall_uri": "https://sf"}
+    extra = dict(row, name="Guest", set_code="SPG", additional_group="Special Guests",
+                 additional_category="special_guests", additional_status="pending_verification",
+                 appears_in_products=["Play Booster"], cardmarket_price_eur=None, cardmarket_source=None)
+    (work / "abc" / "main_set.json").write_text(json.dumps([row]), encoding="utf-8")
+    (work / "abc" / "additional_unpriced.json").write_text(json.dumps([extra]), encoding="utf-8")
+    (work / "abc" / "report.json").write_text(json.dumps({
+        "issues": ["x"], "additional_by_group": {"Special Guests": {"status": "pending_verification", "included": 0,
+                                                                    "below_threshold": 0, "unpriced": 1, "lands": 0}},
+        "price_coverage": {"cardmarket_guide": {"created_at": "2026-12-09"}}}), encoding="utf-8")
+    info = {"code": "abc", "name": "Alpha", "released_at": "2026-12-01", "icon_svg_uri": "https://i.svg"}
+    payload = web.set_payload(work / "abc", work / "abc-precons", info, 0.30)
+    main, guest = payload["cartas"]
+    assert main["p"] == 3.5 and main["ps"] == "trend-foil" and main["k"] == "incl" and main["fn"] == ["ramp", "robo"]
+    assert guest["o"] == "Special Guests" and guest["k"] == "sin" and guest["ps"] is None
+    assert payload["listas"][0]["cartas"] == 1 and payload["precons"] is None
+
+    out = tmp_path / "site"
+    index = web.build_site(["abc", "zzz"], {"abc": info}, work, out)
+    assert [s["code"] for s in index] == ["abc"] and index[0]["top"]["n"] == "Card"
+    assert (out / "index.html").exists() and (out / "app.js").exists()
+    text = (out / "data" / "sets" / "abc.js").read_text(encoding="utf-8")
+    assert text.startswith("window.MTG_DATA") and '"Alpha"' in text
+    assert "window.MTG_INDEX" in (out / "data" / "index.js").read_text(encoding="utf-8")

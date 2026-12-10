@@ -213,6 +213,45 @@ python -m mtg_analyst.combine output/trk-precons/precon_cards.csv output/xyz-pre
 `combine` exige que los CSV tengan las mismas columnas y, si un set aparece en varios ficheros,
 se queda con el último.
 
+## Web visual (para cualquier persona)
+
+Una web en español, sin tecnicismos, para quien solo quiere saber qué cartas valen dinero.
+Muestra cada colección con las imágenes de las cartas y tiene estas secciones:
+
+- **Resumen**: cuántas cartas valen la pena, las más caras y dónde está el valor.
+- **Todas las cartas**: galería o lista, con buscador y filtros (rareza, foil, estilo,
+  procedencia, función, Game Changers). Al pulsar una carta se ven sus detalles y los
+  enlaces a Cardmarket y Scryfall.
+- **Cartas extra en sobres**: las listas aparte, si Wizards las ha confirmado y con qué
+  frecuencia salen.
+- **Mazos de Commander**: el valor de cada precon, su nivel de potencia explicado y sus
+  cartas de más cara a más barata.
+- **¿Cómo se lee?**: un glosario.
+
+Se genera con:
+
+```bash
+python -m mtg_analyst.web                  # últimos 12 sets publicados (los nuevos entran solos)
+python -m mtg_analyst.web --sets trk,mkm   # sets concretos
+python -m mtg_analyst.web --skip-analysis  # rehacer solo la web con los análisis ya hechos
+python -m mtg_analyst.web --open           # abrirla al terminar
+```
+
+El resultado es la carpeta `site/`, que no necesita servidor:
+
+- En local, basta con hacer doble clic en `site/index.html`.
+- Para publicarla, se sube tal cual a cualquier alojamiento estático.
+
+Analizar los 12 sets lleva bastante tiempo, porque hace muchas consultas a Scryfall, MTGJSON y
+Commander Spellbook. Los análisis intermedios se guardan en `.cache/web/`.
+
+**Publicarla y actualizarla cada día (no está activo).** [`deploy/github-pages.yml`](deploy/github-pages.yml)
+es una plantilla de GitHub Actions que regenera la web cada mañana y la publica en GitHub Pages.
+Para activarla:
+
+1. Cópiala a `.github/workflows/web.yml`.
+2. En GitHub, ve a *Settings → Pages* y elige *GitHub Actions* como origen.
+
 ## CSV de precios propio (opcional)
 
 Sirve para corregir precios concretos (por ejemplo, una carta con pocas ventas cuyo `trend` no

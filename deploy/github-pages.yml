@@ -1,0 +1,49 @@
+# Plantilla para publicar la web en GitHub Pages y actualizarla cada día.
+# NO está activa: para activarla, copia este fichero a .github/workflows/web.yml
+# y en GitHub activa Settings → Pages → Source: "GitHub Actions".
+name: Web diaria
+
+on:
+  schedule:
+    - cron: "30 6 * * *"   # cada día a las 06:30 UTC (la guía de Cardmarket se publica de madrugada)
+  workflow_dispatch:        # y a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Caché de MTGJSON y Scryfall
+        uses: actions/cache@v4
+        with:
+          path: .cache/mtgjson
+          key: mtgjson-${{ github.run_id }}
+          restore-keys: mtgjson-
+      - name: Analizar los últimos 12 sets y generar la web
+        run: python -m mtg_analyst.web --out site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -36,3 +36,6 @@ RESUMEN_SESION.md
 
 # Manifiestos generados con --auto-extras sin revisar
 manifests/*.auto.json
+
+# Web generada
+site/

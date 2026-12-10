@@ -179,7 +179,8 @@ def analyze_deck(deck, guide, metric="trend", check_combos=True):
                      "cantidad": entry.get("count", 1), "acabado": printed["finish"],
                      "set": printed["set_code"], "numero": printed["collector_number"],
                      "rareza": printed["rarity"], "tipo": printed["type_line"],
-                     "scryfall_id": printed["scryfall_id"]})
+                     "scryfall_id": printed["scryfall_id"], "imagen": printed["image_url"],
+                     "cardmarket_url": printed["cardmarket_url"], "scryfall_url": printed["scryfall_uri"]})
 
     quotes, price_issues = guide_quotes(price_rows, guide, metric, PRICE_FALLBACKS) if guide else ({}, [])
     issues += price_issues
@@ -302,6 +303,9 @@ def main(argv=None):
                         f"{EXTRA_TURNS_MANY} cartas.",
         "precons": summaries,
     }
+    (output / "precon_cards.json").write_text(
+        json.dumps([{**r, "set_principal": main_code.upper()} for r in all_rows], ensure_ascii=False, indent=1),
+        encoding="utf-8")
     (output / "precons.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     for s in summaries:
         b = s["bracket"]
