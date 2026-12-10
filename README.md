@@ -216,6 +216,9 @@ se queda con el último.
 ## Web visual (para cualquier persona)
 
 Una web en español, sin tecnicismos, para quien solo quiere saber qué cartas valen dinero.
+
+![Portada de la web: una tarjeta por colección con la carta más cara y cuántas cartas valen la pena](docs/img/web-portada.png)
+
 Muestra cada colección con las imágenes de las cartas y tiene estas secciones:
 
 - **Resumen**: cuántas cartas valen la pena, las más caras y dónde está el valor.
@@ -227,6 +230,14 @@ Muestra cada colección con las imágenes de las cartas y tiene estas secciones:
 - **Mazos de Commander**: el valor de cada precon, su nivel de potencia explicado y sus
   cartas de más cara a más barata.
 - **¿Cómo se lee?**: un glosario.
+
+| Resumen de una colección | Todas las cartas, con filtros |
+|---|---|
+| ![Resumen de Star Trek: cifras, las cartas más caras y dónde está el valor](docs/img/web-coleccion.jpg) | ![Galería de cartas de Star Trek con buscador y filtros](docs/img/web-cartas.jpg) |
+
+| Mazo de Commander |
+|---|
+| ![Detalle de un mazo de Commander: valor, nivel de potencia explicado y cartas de más cara a más barata](docs/img/web-mazo.jpg) |
 
 Se genera con:
 
@@ -245,12 +256,13 @@ El resultado es la carpeta `site/`, que no necesita servidor:
 Analizar los 12 sets lleva bastante tiempo, porque hace muchas consultas a Scryfall, MTGJSON y
 Commander Spellbook. Los análisis intermedios se guardan en `.cache/web/`.
 
-**Publicarla y actualizarla cada día (no está activo).** [`deploy/github-pages.yml`](deploy/github-pages.yml)
-es una plantilla de GitHub Actions que regenera la web cada mañana y la publica en GitHub Pages.
-Para activarla:
+**Publicarla (no está activo).** La guía paso a paso está en [deploy/README.md](deploy/README.md).
+Explica dos opciones:
 
-1. Cópiala a `.github/workflows/web.yml`.
-2. En GitHub, ve a *Settings → Pages* y elige *GitHub Actions* como origen.
+- **GitHub Pages con actualización diaria:** usa la plantilla [`deploy/github-pages.yml`](deploy/github-pages.yml).
+- **Publicación manual:** por ejemplo, con Netlify Drop.
+
+También incluye los costes, los límites y qué revisar antes de hacerla pública.
 
 ## CSV de precios propio (opcional)
 

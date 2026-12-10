@@ -1,5 +1,5 @@
 # Plantilla para publicar la web en GitHub Pages y actualizarla cada día.
-# NO está activa: para activarla, copia este fichero a .github/workflows/web.yml
+# NO está activa. Guía completa: deploy/README.md. Para activarla, copia este fichero a .github/workflows/web.yml
 # y en GitHub activa Settings → Pages → Source: "GitHub Actions".
 name: Web diaria
 
